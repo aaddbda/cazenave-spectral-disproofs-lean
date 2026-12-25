@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this work if you use these proofs or data."
-title: "Even Paths Refute Cazenave's Fourth-Root Bound for the Radius of a Graph"
+title: "Randić Bounds for Rank and Radius"
 type: software
 authors:
   - family-names: Ke
@@ -9,7 +9,6 @@ authors:
     affiliation: "East China University of Science and Technology, Shanghai, China"
     email: "kewangchaohong@gmail.com"
 license: Apache-2.0
-version: "1.0.0"
-date-released: 2026-12-25
+version: "2.0.0"
 repository-code: "https://github.com/aaddbda/cazenave-spectral-disproofs-lean"
 doi: 10.5281/zenodo.25622464

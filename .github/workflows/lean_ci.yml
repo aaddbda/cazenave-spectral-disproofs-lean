@@ -1,7 +1,15 @@
 name: Verify proofs and data
-on: [push, pull_request, workflow_dispatch]
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -12,10 +20,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sha256sum -c SHA256SUMS.txt
-      - run: python3 scripts/audit.py
-      - run: python3 -m pip install mpmath==1.3.0
-      - run: python3 scripts/path36.py
+      - name: Verify checksums and audits
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+          (cd spectral && sha256sum -c SHA256SUMS.txt)
+          python3 -B scripts/audit.py
+          (cd spectral && python3 -B scripts/audit.py)
+      - name: Verify root numerical receipts
+        run: |
+          set -euo pipefail
+          python3 -m pip install mpmath==1.3.0 sympy
+          python3 -B scripts/path36.py
+          python3 -B scripts/small.py
+          python3 -B scripts/check_constants.py
+          python3 -B scripts/fan10.py
+      - name: Verify spectral exact boxes, path bounds, and GMP small cones
+        run: |
+          set -euo pipefail
+          sudo apt-get update && sudo apt-get install -y libgmp-dev
+          cd spectral
+          python3 -B scripts/path_bounds.py | cmp - receipts/path_bounds.log
+          python3 -B scripts/cone_bounds.py | cmp - receipts/cone_bounds.log
+          python3 -B scripts/identities.py | cmp - receipts/identities.log
+          g++ -O3 -std=c++17 -pthread -Wall -Wextra -Werror scripts/small_cones.cpp -lgmpxx -lgmp -o /tmp/small_cones
+          /tmp/small_cones | cmp - receipts/small_cones.log
+
   lean-build:
     runs-on: ubuntu-latest
     steps:
@@ -23,11 +53,15 @@ jobs:
         with:
           persist-credentials: false
       - uses: leanprover/lean-action@v1
-      - name: Check public declarations
+      - name: Check root axioms and build spectral Lean project
         shell: bash
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          lake build 2>&1 | tee receipts/lean_build.log
-          lake env lean verify_axioms.lean 2>&1 | tee receipts/lean_axioms.log
-          python3 scripts/audit.py
+          lake env lean verify_axioms.lean
+          python3 -B scripts/audit.py
+          cd spectral
+          lake exe cache get || true
+          lake build
+          lake env lean verify_axioms.lean
+          python3 -B scripts/audit.py

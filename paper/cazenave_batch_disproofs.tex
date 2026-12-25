@@ -16,20 +16,20 @@
 \small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
 \enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
 \date{Preprint --- December 25, 2026}
-\title{\color{ink}\bfseries Even Paths Refute Cazenave's Fourth-Root\\
-Bound for the Radius of a Graph}
+\title{\color{ink}\bfseries Randi\'c Bounds for Rank and Radius\\
+\large Four inequalities and two counterexample families in Cazenave's table}
 \begin{document}
 \maketitle
 \begin{abstract}
-Row 36 of Table 1 in Cazenave's spectral graph conjectures bounds the radius
-by the Randi\'c index plus a fourth root of a degree ratio. We prove that
-an even path of order at least four violates the bound exactly when its
-order is at least $36\,930$. The difference between the radius and the
-Randi\'c index is constant on these paths, whereas the correction tends to
-zero. A quadratic integer test determines the transition. A Lean 4 proof
-verifies both directions for the full family. Combined with Ilic's
-radius theorem, the calculation also identifies all counterexamples
-among connected graphs.
+We prove rows 1, 4, 15 and 20 in Table 1 of Cazenave (version 2).
+Two reciprocal tangents give an adjacency rank bound in terms of
+the Randi\'c index and spectral radius. We establish rows 2 and 3
+for cones over regular graphs or disjoint unions of cliques.
+Two counterexample families refute rows 10 and 36. For the
+former, a clique with two attachments works at every order $a^2+4$
+with integer $a\ge6600$. For the latter, even paths fail precisely
+from order $36\,930$ onwards. Lean verifies a concrete quadratic-form
+counterexample to row 10 and the full path cutoff for row 36.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Randi\'c index; graph radius; even path;
@@ -111,29 +111,310 @@ $36\,932$ & $74\,884$ & $-1.17760\cdot10^{-6}$\\
 \end{tabular}
 \end{center}
 
+\section{A clique with two attachments (row 10)}
+\begin{theorem}
+For each integer $a\ge6600$, row 10 fails on a graph of order
+$a^2+4$ with radius three.
+\end{theorem}
+\begin{proof}
+Write $r$ for the radius and $\rho$ for the spectral radius.
+Set $M=a^2$. Choose two disjoint sets of $a$ vertices in $K_M$.
+For each set add a hub joined to that set and to its own new leaf.
+The leaves have distance five, and each clique vertex has
+eccentricity at most three. Thus $r=3$. The indicator of the clique
+has adjacency Rayleigh quotient $M-1$, so $\rho\ge M-1$.
+Each clique edge weighs at most $1/(M-1)$. Each hub contributes
+$a/\sqrt{M(a+1)}+1/\sqrt{a+1}=2/\sqrt{a+1}$ outside the clique.
+Consequently
+\[
+ 2R-\rho\le1+\frac{8}{\sqrt{a+1}}
+ \le1+\frac8{\sqrt{6601}}<1.0986<\log 3 .
+\]
+The penultimate inequality follows by squaring. For the last one
+the first seven positive terms of $2\sum_{j\ge0}2^{-2j-1}/(2j+1)$
+already suffice.
+\end{proof}
+At $a=10\,000$ the four-cell quotient gives
+$2R-\rho-\log 3\approx-0.01881630837$. The cells are ordinary clique
+vertices, selected clique vertices, hubs and leaves. The positive
+Perron vector of the quotient lifts to the graph. The numerical test
+is independent of the proof above.
+\newpage
+\section{A rank bound from two tangents (row 15)}
+Write $m=|E|$, $r=\rad(G)$ and $k=\operatorname{rank}A$,
+where $A$ is the adjacency matrix. Denote its two largest eigenvalues,
+with multiplicity, by $\rho$ and $t$. All row numbers refer to
+Table~1 of \cite{caz}. Nistal \cite{nistal} also uses determinant
+terms for a different rank inequality. Here the Rayleigh bound and two
+tangents yield a factor depending on $\rho$.
+
+\begin{theorem}
+If a set of $h$ nonzero entries of $A$ uses distinct rows and distinct
+columns, then $h\le (1+\sqrt\rho)R$. In particular $k\le (1+\sqrt\rho)R$.
+\end{theorem}
+\begin{proof}
+Use both orientations of every edge. For each arc $ij$, put
+$w_{ij}=\sqrt{d_i d_j}$. Let $U$ be the $h$ selected arcs and $V$ all
+other arcs. Put $M=2m$, $s=\sqrt\rho>0$. We have
+\[
+  X=\sum_U w_{ij}\le\frac12\sum_U(d_i+d_j)\le M,\qquad
+  X+Y=\sum_{U\cup V}w_{ij}\le s^2 M ,
+\]
+where $Y=\sum_V w_{ij}$. The first bound uses each vertex at most once
+in each position. The second is the Rayleigh bound on $A$ applied to
+the vector $(\sqrt{d_i})_i$.
+
+For $w,c>0$, the tangent inequality $1/w\ge2/c-w/c^2$ follows
+from $(w-c)^2\ge0$. Choose $c=s$ on $U$ and $c=s(s+1)$ on $V$. Then
+\begin{align*}
+ 2R &\ge \frac{2h}s+\frac{2(M-h)}{s(s+1)}
+       -\frac{(s^2+2s)X+(X+Y)}{s^2(s+1)^2}\\
+    &\ge \frac{2h}s+\frac{2(M-h)}{s(s+1)}
+       -\frac{(2s^2+2s)M}{s^2(s+1)^2}
+     =\frac{2h}{s+1}.
+\end{align*}
+A nonzero minor of order $k$ has a nonzero term in its determinant
+expansion. Its $k$ entries have the required property.
+\end{proof}
+
+\section{Two consequences of induced paths (rows 4 and 20)}
+\begin{theorem}
+Every such graph satisfies $r\le1+k^{t/2}$ and $r\le2+R^{t/2}$.
+\end{theorem}
+\begin{proof}
+By the induced path theorem of Erd\H{o}s, Saks and S\'os
+\cite[Theorem 2.1]{ess}, there is an induced path of order $2r-1$,
+taking a segment if necessary. When $r\ge2$, its adjacency eigenvalues
+are $2\cos(j\pi/(2r))$, $1\le j<2r$, by the sine eigenvectors.
+Taking a principal submatrix and interlacing gives
+\[
+   k\ge 2r-2,\qquad t/2\ge \cos(\pi/r).
+\]
+Both claims follow immediately for $r=1,2$, using $t\ge0$ at $r=2$.
+
+\newpage
+Let $r\ge3$. We use $t/2\ge 1-5/r^2$ by the quadratic lower
+bound for cosine, and $\log x\le x/e$ for $x>0$ by tangency.
+At $r=3$ we have $k\ge4$ and $t\ge1$, giving row 4.
+For $r\ge4$, put $y=2(r-1)$. Then
+\[
+ (1-t/2)\log y \le \frac{10(r-1)}{e r^2}
+ \le \frac{30}{16e}<\log 2.
+\]
+The last comparison uses $e>2.71$ and $\log 2>0.693$.
+Exponentiating gives $k^{t/2}\ge y^{t/2}\ge r-1$.
+
+For row 20, Ilic's theorem \cite{ilic} and the direct even-path
+calculation above give $R\ge x=r-1/10$. Thus
+\[
+ (1-t/2)\log x\le\frac{5x}{er^2}\le\frac{1.9}{x}
+ \le-\log\!\left(1-\frac{1.9}{x}\right).
+\]
+This gives $R^{t/2}\ge x^{t/2}\ge x-1.9=r-2$.
+\end{proof}
+
+\section{The Laplacian rank (row 1)}
+\begin{theorem}
+The Laplacian rank $n-1$ satisfies $n-1\le R^2-t$.
+\end{theorem}
+\begin{proof}
+The Rayleigh bound above and Cauchy--Schwarz on the arc weights give
+$m\le\rho R$. If $t\ge1$, the lower bound $n-1$ for the sum of
+squares of the negative eigenvalues \cite{ltz} gives
+\[
+  \rho^2+t^2+n-1\le2m\le2\rho R\le \rho^2+R^2 .
+\]
+Since $t^2\ge t$, this proves the claim. Stars have $R^2=n-1$ and
+$t\le0$. For the remaining graphs we show $R^2\ge n$ for $n\ge6$.
+
+Write $D$ for maximum degree in this proof. For each edge $ij$
+factor its weight as
+\[
+ \left(\frac1{d_i}+\frac1{d_j}\right)
+ \frac{\sqrt{d_i d_j}}{d_i+d_j}.
+\]
+The last factor decreases with the larger-to-smaller degree ratio.
+It is at least $a=\sqrt D/(D+1)$, or $b=\sqrt{2D}/(D+2)$ when
+neither end is a leaf. Calling the sum of the first factors over
+these latter edges $W$, we get $R\ge na+W(b-a)$. If $D\le n-3$,
+then $(na)^2\ge n^2(n-3)/(n-2)^2\ge n$.
+
+\newpage
+If $D=n-2$, a maximum-degree vertex has a neighbour $u$ incident
+to the unique vertex outside its closed neighbourhood, by connectivity.
+Among the neighbours of $u$, at most one is a leaf. Thus $W\ge
+1/2+1/D$, counting also the contribution at the maximum-degree vertex.
+It follows that
+\[
+ R\ge\sqrt D+\frac{1}{\sqrt D}
+ \left(\frac{1+\sqrt2}{2}-\frac{3}{2(D+1)}\right).
+\]
+The parenthesis is at least one for $D\ge7$. At $D=4,5,6$
+squaring the lower bound gives more than $D+2$ in each case
+(even replacing $\sqrt2$ by $1.414$).
+
+If $D=n-1$, remove the universal vertex and let $q$ count the
+nonisolated vertices left. For $q\ge4$ we have
+$W\ge q(1/2+1/D)$, since all edges at these $q$ vertices had two
+nonleaf endpoints. Hence
+\[
+ R\ge\sqrt D+\frac{2}{\sqrt D}
+          \left(\sqrt2-\frac{D+2}{D+1}\right).
+\]
+The coefficient of $1/\sqrt D$ exceeds $1/2$ when $D\ge6$.
+For $D=5$ direct squaring gives more than six. Only $q=2,3$
+remain. At $q=2$ the extra edge gives
+$R-\sqrt D=1/2-(2-\sqrt2)/\sqrt D$. At $q=3$ the nontrivial
+part is a three-vertex path or triangle, giving
+$R-\sqrt D\ge2/\sqrt6-(3-\sqrt3)/\sqrt D$.
+Both lower bounds exceed $1/(2\sqrt D)$ for $D\ge5$.
+
+For $2\le n\le5$, the supplied short integer check
+\texttt{small.py} visits all $1,4,38,728$ connected labelled graphs,
+respectively. For each nonstar it rounds every edge weight down to a
+multiple of $10^{-6}$ by integer square root. With $L$ the sum, put
+$u=L^2-(n-1)$. The check finds at most one sign change in the nonzero
+coefficients of $\det((z+u)I-A)$. By Descartes' rule at most one
+eigenvalue exceeds $u$, so $t\le u$.
+\end{proof}
+
+\section{Regular bases for cones (rows 2 and 3)}
+For $r\ge2$ both rows follow from $R>t+1$
+\cite[Theorem 31]{caz}. For $r=1$ they ask for $R\ge t+\sqrt2$.
+Suppose the graph left after deleting a universal vertex is regular
+of order $N$ and degree $x-1$. Then
+\[
+  R=\frac{N(x-1)}{2x}+\sqrt{N/x},\qquad
+  t\le\min(x-1,N-1-x).
+\]
+Indeed on the zero-sum space of the base the upper bounds follow
+from the degree bounds for the base and its complement. The two
+remaining eigenvalues solve $z^2-(x-1)z-N=0$. The negative root
+is at most $-1$ since $N\ge x$.
+
+\newpage
+When $N\ge2x$, the two summands in $R$ dominate $x-1$ and $\sqrt2$.
+Otherwise $y=N/x\in[1,2]$ and
+\[
+ R-(N-1-x)=(x+1)(1-y/2)+\sqrt y\ge\sqrt2,
+\]
+since $\sqrt2-\sqrt y=(2-y)/(\sqrt2+\sqrt y)\le1-y/2$.
+Two equal cliques of size $x$ as base attain equality by assigning
+opposite signs on the two cliques and zero at the apex. This argument
+leaves general irregular bases unresolved.
+
+\section{Unequal and multiple petals (rows 2 and 3)}
+\begin{theorem}
+The two inequalities hold when deleting a universal vertex leaves
+a disjoint union of cliques, of arbitrary positive sizes.
+\end{theorem}
+\begin{proof}
+One clique gives a complete graph. Otherwise let $a\ge b$ be the
+largest two sizes, and call the remaining sizes $s_i$. Write
+$m_0=\sum s_i$, $N=a+b+m_0$, and
+\[
+ S=\frac{\sqrt a+\sqrt b+\sum_i\sqrt{s_i}}{\sqrt N},\qquad
+ T=R+1-\sqrt2=\frac{a+b}{2}+\sum_i\frac{s_i-1}{2}+S-\sqrt2.
+\]
+We need $t+1\le T$. First $T\ge\sqrt{ab}$. If $a\le N/2$,
+every part $p$ has $\sqrt{p/N}\ge\sqrt2\,p/N$, so $S\ge\sqrt2$.
+Otherwise put $u=(\sqrt a+\sqrt{N-a})/\sqrt N\le S$. Then
+\[
+ \sqrt2-S\le\sqrt2-u
+ =\frac{(\sqrt a-\sqrt{N-a})^2}{N(\sqrt2+u)}
+ \le\frac{(\sqrt a-\sqrt b)^2}{2}.
+\]
+Interlacing after deleting the apex suffices if $T\ge a$, which
+includes $a=b$. Assume $a>T\ge\sqrt{ab}>b$.
+
+On unit clique indicators and the apex, $A+I$ is an arrowhead
+matrix with diagonal entries the part sizes and $1$ at the apex.
+A part of size $p$ couples to the apex by $\sqrt p$. On the remaining
+space $A+I$ vanishes. Subtract $T I$ and eliminate the part diagonals
+by congruence. Just one of them is positive. The last pivot is
+\[
+ 1-T-\frac a{a-T}+\frac b{T-b}+\sum_i\frac{s_i}{T-s_i}
+ \ \le\ -T+\sum_i\frac{s_i}{T-s_i},
+\]
+since $T^2\ge ab$. It is nonpositive for two parts. Otherwise, with
+$c=\max_i s_i$, it suffices to prove $T(T-c)\ge m_0$.
+
+For fixed $m_0,c$, lowering either leading size decreases $T$.
+Indeed its partial derivative is at least $1/2-S/(2N)>0$ since
+$S\le\sqrt N$. Splitting a remaining part $p$ into singletons also
+cannot increase $T$, since $(p-\sqrt p)/\sqrt N\le(p-1)/2$
+for $N\ge4$. Keep one part $c$ and split the others.
+
+\newpage
+If $c\ge2$, the smallest leading pair is $c+1,c$.
+Set $x=\sqrt{m_0+2c+1}$, $u=3c/2-\sqrt2$ and
+$v=3c+1-\sqrt{c+1}-2\sqrt c>0$. The resulting lower bound
+for $T$ is $L=x+u-v/x$. Here $x-v/x\ge
+(\sqrt{c+1}+2\sqrt c)/\sqrt{3c+1}>3/2$, so $L>c$. Expanding gives
+\begin{align*}
+ L(L-c)-m_0
+ &= (2u-c)(x-v/x)+u(u-c)+2c+1-2v+v^2/x^2\\
+ &>3c^2/4-(1+2\sqrt2)c+1-3\sqrt2+6\sqrt c>0.
+\end{align*}
+The last expression is positive at two. Its derivative is
+$3c/2-1-2\sqrt2+3/\sqrt c$, positive on $[2,3]$ and on $[3,\infty)$.
+
+Finally $c=1$. If $a=2$ and $b=1$, then
+$T=3/2-\sqrt2+(m_0+1+\sqrt2)/\sqrt{m_0+3}$.
+At $m_0=1$ this exceeds $1.7$. For $m_0\ge2$ it increases
+from a value above $2$, contrary to $T<a$.
+For all other pairs use $a\ge3$, $b\ge1$. Then
+\[
+ T\ge 2-\sqrt2+\frac{m_0+1+\sqrt3}{\sqrt{m_0+4}}
+ \ge 2-\sqrt2+\sqrt{m_0},
+\]
+using $(m_0+2)^2\ge m_0(m_0+4)$. The first bound exceeds two
+at $m_0=1,2$. For $m_0\ge3$ the second bound gives
+$T(T-1)>m_0$ by expansion. This proves the claim.
+\end{proof}
+
+\section{Scope of verification}
+The path result in Section 1 is fully formalized. For row 10,
+\texttt{counterexample\_100000004} builds a connected simple graph
+at $a=10\,000$ and disproves the universal quadratic-form inequality
+with coefficient $2R-\log r$. This is the Rayleigh formulation.
+Identifying it with the largest-eigenvalue version by the spectral
+theorem is external to the Lean file.
+The Lean lemmas \texttt{reciprocal\_tangent} and \texttt{row15\_arcs}
+check the finite sum argument given the two weight bounds.
+The lemmas \texttt{row4\_reduction}, \texttt{row20\_reduction},
+\texttt{row1\_energy} and \texttt{cone\_regular} check the indicated
+scalar implications with explicit hypotheses. The multiple-petal theorem, graph reductions,
+literature inputs, remaining cases of row 1 and small-order enumeration
+are outside these Lean proofs. The separate parameter sweeps are
+diagnostic and are not needed for these arguments.
+
 \section*{Data and Code Availability}
 This distribution contains the three adjacency lists, SHA-256 checksums,
 the Python verification script and the complete Lean project.
-The planned GitHub repository is
+The GitHub repository is
 \href{https://github.com/aaddbda/cazenave-spectral-disproofs-lean}
 {Cazenave Spectral Disproofs in Lean}.
 The archival Zenodo Concept DOI is
 \href{https://doi.org/10.5281/zenodo.25622464}{\texttt{10.5281/zenodo.25622464}}.
 
-\section*{Funding, Conflict of Interest, and AI Assistance Statement}
-This work received no external funding. The author declares no competing
-interests. AI coding and proof-engineering assistants were used to help draft
-search software, LaTeX formatting, and Lean~4 formalization code; every
-mathematical statement, numerical receipt, and formal theorem was
-independently checked by the Lean~4.36.0 kernel and/or 60-digit
-\texttt{mpmath} arithmetic.
-
+\par\smallskip
+\noindent AI assistants helped develop arguments, write code and draft this note.
 \FloatBarrier
 
-\begin{thebibliography}{2}
+\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{0pt}\raggedright
 \bibitem{caz} T. Cazenave, \emph{Lemmas and Conjectures in Spectral Graph Theory},
-Table~1, row~36, p.~4, \href{https://arxiv.org/abs/2611.03879v2}{arXiv:2611.03879v2} (2026).
+Table~1, pp.~3--4, \href{https://arxiv.org/abs/2611.03879v2}{arXiv:2611.03879v2} (2026).
 \bibitem{ilic} A. Ilic, \emph{The Randic Index and the Radius of a Graph},
 \href{https://arxiv.org/abs/2612.21083v1}{arXiv:2612.21083v1} (2026).
+\bibitem{ess} P. Erd\H{o}s, M. Saks and V. T. S\'os,
+\href{https://www.renyi.hu/~p_erdos/1986-08.pdf}{Maximum induced trees in graphs},
+J. Combin. Theory Ser. B 41 (1986), Theorem~2.1.
+\bibitem{ltz} Y. Liu, Q. Tang and S. Zhang,
+\emph{The positive and negative square-energy conjecture},
+\href{https://arxiv.org/abs/2607.18031}{arXiv:2607.18031} (2026).
+\bibitem{nistal} J. Nistal, \href{https://conjectures.nist.al/results/cazenave-c6iv-rank/}{How adjacency rank bounds the Randi\'c index}, Conjecture Lab, December 2, 2026.
 \end{thebibliography}
 \end{document}

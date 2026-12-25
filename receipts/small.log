@@ -1,0 +1,4 @@
+2 {'star': 1} PASS
+3 {'star': 3, 'nonstar': 1} PASS
+4 {'star': 4, 'nonstar': 34} PASS
+5 {'star': 5, 'nonstar': 723} PASS

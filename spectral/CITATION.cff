@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this work if you use these proofs or data."
+title: "Sharp Cone and Logarithmic Path Bounds for the Randic Index"
+type: software
+authors:
+  - family-names: Ke
+    given-names: Wangchaohong
+    orcid: "https://orcid.org/0009-0005-2875-719X"
+    affiliation: "East China University of Science and Technology, Shanghai, China"
+    email: "kewangchaohong@gmail.com"
+license: Apache-2.0
+version: "1.0.0"

@@ -1,0 +1,11 @@
+diameter 2 margin 0.19131473178282554
+radius 3 margin 0.09451929087724925
+radius with nonleaf 5 margin 0.06286012736132915
+radius with only leaves 4 margin 0.809043376372721
+all degrees at 18 18 margin 0.026446609404314404
+small off-path degree [1, 1] margin 0.026446609404314404
+tail 5 margin 0.0194757044706614
+deficit [276, 3] margin 5.013535119884402e-07
+layer sum None margin 0.6133869345557711
+large radius 34 margin 0.6539228341585183
+large diameter 34 margin 19.94996141707926

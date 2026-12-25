@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,placeins}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{144760}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\author{Wangchaohong Ke\\[3pt]
+\small East China University of Science and Technology, Shanghai, China\\
+\small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
+\enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
+\date{Preprint --- December 25, 2026}
+\title{\color{ink}\bfseries Path Weights and Logarithmic Corrections\\
+\large Rows 11 and 22 of Cazenave's spectral graph table}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a connected simple graph with at least two vertices we give
+a computer-assisted proof of two inequalities relating the Randi\'c
+index to the logarithm of the adjacency spectral radius. We use a
+diametral path for one inequality. For the other we construct an
+induced path of order twice the radius minus one with at most two
+vertices in each distance layer and at most four neighbours at any
+outside vertex. A local estimate controls the cost of the extra
+incidences. Its deficits at large degrees are bounded by sums over
+seven consecutive layers. A short rational calculation verifies
+the finite scalar inequalities in the proof.
+\end{abstract}
+
+\section{Statement and path choice}
+Let $G$ be a finite connected simple graph of order $n\ge2$, maximum
+degree $k$, diameter $D$, radius $r$, and adjacency spectral radius
+$\rho$. Write $d_x$ for the degree of $x$ and set
+$R=\sum_{xy\in E}1/\sqrt{d_xd_y}$, taking each edge once.
+We use natural logarithms and the row numbers of \cite{caz}.
+\begin{theorem}
+The following inequalities hold:
+\[
+             R\ge r-1+\log\rho,\qquad 2R\ge D+\log\rho .
+\]
+\end{theorem}
+
+We may assume $r\ge2$ for the first claim. Indeed $2R\ge 2|E|/k$
+and at radius one $k=n-1$, but it is also useful to have $R\ge\rho/2$.
+For this, apply Cauchy--Schwarz to the weights and their reciprocals,
+then bound the adjacency quadratic form at $(\sqrt{d_x})_x$ by
+$\rho\sum_x d_x$. This gives $\rho R\ge |E|$, while
+$\rho^2\le2|E|$ by the trace. Now $\log\rho\le\rho/e$ suffices.
+For diameter one the graph is complete and $2R=n\ge 1+\log(n-1)$.
+
+Use a path $P$ of length $\ell$ and set $m=n-\ell-1$.
+For the diameter bound take a shortest path of length $D$ and layer
+by distance from its first vertex. It is induced, meets each layer
+once and each outside vertex has at most three neighbours on it.
+Moreover $m\ge k-2$ by the closed neighbourhood of a vertex of
+degree $k$.
+
+\newpage
+\begin{lemma}\label{long}
+For the radius bound one can choose an induced path of length $2r-2$,
+and layers by distance from a vertex $x$, with at most two path vertices
+per layer and at most four path neighbours at any outside vertex.
+Here $m\ge k-1$.
+\end{lemma}
+\begin{proof}
+We adapt the two-arm argument for the induced path theorem of
+Erd\H{o}s, Saks and S\'os \cite{ess}. Choose a centre $x$ minimizing
+the number of vertices at distance $r$ from it. Take a shortest path
+$x=v_0,v_1,\ldots,v_r$ and put $z=v_2$. There is a vertex $w$ with
+$d(z,w)\ge r$ and $d(x,w)\le r-1$. If $z$ has eccentricity larger
+than $r$, take a farthest vertex from $z$, moving it one step towards
+$x$ if its distance from $x$ is $r$. Otherwise $z$ is a centre,
+and its farthest set cannot be contained in the farthest set of $x$:
+it omits $v_r$ and has at least the same cardinality.
+
+Let $x=u_0,u_1,\ldots,u_b=w$ be shortest. Then $r-2\le b\le r-1$.
+The arms share only $x$. In fact a shared vertex at positive level
+$j$ would give $d(z,w)\le |j-2|+b-j<r$.
+An edge $v_j u_h$ with $j\ge2$, $h\ge1$ would give
+$r\le j-2+1+b-h$, contradicting $j\le h+1$.
+An edge from $v_1$ to the other arm at positive level requires
+$r\le 2+b-h$, so only $v_1u_1$ is possible and then $b=r-1$.
+In this case replace the two edges through $x$ by that edge. Otherwise
+use the two arms through $x$ and truncate one terminal vertex if
+necessary. The resulting induced path has the stated length.
+
+A vertex outside the path sees at most three consecutive levels.
+If it sees $v_j$ and $u_h$ with $j\ge2$ and $h\ge1$, then
+$r\le j-2+2+b-h$, so $j>h$. Thus only level one can supply
+two neighbours. This proves the bound of four. Finally extend the
+star at a maximum-degree vertex to a spanning tree. Its radius is
+at least $r$, so its diameter is at least $2r-1$. The tree path
+uses at most three vertices of the star. Thus $n\ge2r+k-2$.
+\end{proof}
+
+\section{Charging the path edges}
+Let $s=\sqrt2$ and $q_p=s/\sqrt p$. Each path edge contributes
+$q_pq_{p'}$ to $2R$. Truncate each $q$ at one. For truncated values
+$u,v$, $uv\ge 1-(1-u)-(1-v)$. When an endpoint is a leaf
+the truncation loses at least $(s-1)s/\sqrt k=(2-s)/\sqrt k$ at
+that end. Both path lengths under consideration are at least two.
+
+\newpage
+For a path vertex of degree $p\ge3$, put
+\[
+              h_p=\frac{2}{\sqrt p(\sqrt p+s)}.
+\]
+An internal vertex contributes a loss $2(1-q_p)=(p-2)h_p$.
+An endpoint of that degree loses half as much. In the small-degree
+estimate charge $h_p$ to each edge from this vertex to the outside.
+At such an endpoint the surplus is $p h_p/2\ge 1/2$, enough to
+keep $(2-s)/\sqrt k$. For an endpoint of degree two charge
+$(2-s)/\sqrt k$ to its single outside edge. We have therefore
+retained an endpoint bonus $(4-2s)/\sqrt k$.
+
+For the large-degree estimate omit the bonus. Charge $h_p$ to only
+$p-2$ outside edges at a vertex with $p\ge3$, choosing any such edges
+at an endpoint. Charge nothing at degree two. In either estimate
+the path contributes at least $\ell$ plus the retained bonus minus
+the charges. Subtract these charges from the outside edges in
+accounting for the full sum $2R$.
+
+For an outside vertex $v$ of degree $d$ with $t\le4$ path neighbours
+choose $K_v$ at least as large as all degrees in its closed
+neighbourhood. Set $z_v=1/\sqrt{K_v}$. An edge with both ends
+outside contributes at least $z_v(2/\sqrt d-z_v)$ to the account
+of $v$ and the corresponding quantity at the other end.
+Indeed these quantities decrease as $K_v$ increases above $d$.
+Taking the larger endpoint degree as the common value gives equality.
+Each edge to the path contributes its full weight $2/\sqrt{dp}$ less
+its charge to the outside account. Denote this lower account by $F_v$.
+Thus $2R-\ell$ is bounded below by the bonus plus $\sum_v F_v$.
+
+\section{Maximum degree at most 33}
+Take $K_v=k$ and the small-degree charges. For each $1\le d\le k$,
+$0\le t\le\min(d,4)$, the quantity $\sqrt k F_v$ is at least
+\[
+ (d-t)\left(\frac2{\sqrt d}-\frac1{\sqrt k}\right)+t\min
+ \left\{\sqrt{\frac{2k}d}-(2-s),\
+ \frac{2\sqrt k}{\sqrt p}\left(\frac1{\sqrt d}-\frac1{\sqrt p+s}\right)
+               \ \ (p=3,k)\right\}.
+\]
+Omit the $p$ terms at $k=2$. The expression depending on $p$ is
+concave in $1/\sqrt p$, so the two extremities suffice.
+Call the minimum over $d,t$ by $U_k$, and the minimum with $d\ge2$
+by $W_k$. Put $b_0=4-2s$.
+
+\newpage
+The rational checks described in Section~\ref{checks} verify $U_k>0$
+and
+\[
+ b_0+(k-2)U_k\ge\sqrt k\log k,\qquad
+ b_0+(k-1)U_k\ge2\sqrt k\log k,
+\]
+with $k=4,5,6,7$ excluded from the second comparison only.
+For those four degrees, replace one $U_k$ by $W_k$ if there is any
+outside nonleaf. If all outside vertices are leaves, the graph is a
+path with pendant leaves. Each row sum of the squared adjacency
+matrix is at most $3k-2$, since an internal path vertex has at most
+two neighbours of degree greater than one. We then check
+$b_0+(k-1)U_k\ge\sqrt k\log(3k-2)$. The bounds for $m$ and
+$\rho\le k$ now give both assertions.
+
+\section{Local bounds for larger degrees}
+Assume $k\ge34$. Use the large-degree charges, and write
+$c=1.62$, $\alpha=0.006$. The following estimates hold whenever
+$K=K_v\ge18$, and $z=1/\sqrt K$.
+\begin{lemma}\label{local}
+If $K=18$, $F_v\ge cz$. In general
+\[
+ F_v\ge cz-\sum_{\text{charged }vp}\frac{\alpha\sqrt K}{p-2},
+\]
+where $p$ denotes the degree at the path end of the edge.
+\end{lemma}
+\begin{proof}
+At $K=18$ the small-degree comparison gives $U_{18}>c$.
+For $d\le8$ the same lower comparison works for larger $K$
+after scaling by $\sqrt K$. In fact the degree-two endpoint term
+and the $p=3$ term increase with $K$, as does the $p=K$ term.
+The internal contribution $(d-t)(2/\sqrt d-1/\sqrt K)$ also increases.
+
+For $d\ge9$, write
+\[
+ A=(d-4)(2/\sqrt d-z)-c>0,\qquad
+ B=\frac2{\sqrt p}\left(\frac1{\sqrt p+s}-\frac1{\sqrt d}\right)_+.
+\]
+Indeed $A\ge(d-4)/\sqrt d-c>0$. Each charged edge can lose
+at most $B$ after subtracting its charge. We have a surplus of at
+least $zA$ before subtracting these losses. Divide it into four
+equal parts. We need only show
+\begin{equation}\label{deficit}
+              (p-2)z(B-Az/4)\le\alpha .
+\end{equation}
+
+\newpage
+At $d=9$ we have $B=0$. For $10\le d\le1224$, writing $x=\sqrt p$,
+the positive part of $(p-2)B$ is given by
+$2(1-s/x)-2(x-2/x)/\sqrt d$. This expression decreases as soon
+as $p+2\ge s\sqrt d$. The subtracted term of \eqref{deficit}
+increases in $p$, so only $3\le p\le48$ need checking.
+The finite verification below covers the whole real interval for $z$.
+
+For $d\ge1225$ maximize the quadratic in $z$ after replacing $A$
+by $(d-4)/\sqrt d-c$. This gives the upper bound
+\[
+ \frac{4(p-2)}{p(\sqrt p+s)^2\,((1225-4)/35-c)} .
+\]
+With $x=\sqrt p$ the numerator factor apart from $4$ is
+$(x-s)/(x^2(x+s))$, decreasing for $x^2-sx-2\ge0$.
+The checks at $p=3,4,5,6$ suffice and each gives a value below
+$\alpha$. This proves the lemma.
+\end{proof}
+
+\section{Summing the deficits}
+Let $m_i$ count outside vertices in layer $i$, extending by zero to
+all integer indices. Write $M_j(h)=\sum_{|i-j|\le h}m_i$.
+For an outside vertex in layer $i$ choose
+\[
+ K_i=\max(18,\min(k,M_i(2)+5)),\qquad S=\sum_i m_i/\sqrt{K_i}.
+\]
+Every neighbour or the vertex itself has its closed neighbourhood in
+these five layers. Its degree counts at most the outside population
+there plus five, since a closed neighbourhood intersects at most
+three layers with at most two path vertices each and includes its own
+centre. Thus this is an admissible choice.
+
+Let $J=\{j:M_j(3)\ge13\}$. By Lemma~\ref{local} a deficit needs
+$K_i>18$. Every charged edge from such an $i$ to a path vertex at
+level $j$ has $j\in J$ and $K_i\le M_j(3)+5$.
+A degree-$p$ path vertex has at most $p-2$ charged edges, so the
+total deficit is at most
+\[
+     2\alpha \sum_{j\in J}\sqrt{M_j(3)+5}
+        \le 2\alpha\sqrt{18/13}\,T,\qquad
+     T=\sum_{j\in J}\sqrt{M_j(3)}.
+\]
+
+\newpage
+For $j\in J$, $H_j=M_j(5)+5$ bounds $K_i$ whenever $|i-j|\le3$.
+Cauchy--Schwarz gives
+\[
+ T^2\le\left(\sum_{j\in J}\frac{M_j(3)}{\sqrt{H_j}}\right)
+        \left(\sum_{j\in J}\sqrt{H_j}\right).
+\]
+The first factor is at most $7S$. For the second use
+$M_j(5)\le M_{j-2}(3)+M_{j+2}(3)$. Terms with shifted index
+in $J$ contribute at most $2T$ after taking square roots.
+The two omitted terms and the constant five together cost at most
+$\sqrt{31}$ per $j$, and $|J|\sqrt{13}\le T$.
+Hence $T\le7(2+\sqrt{31/13})S$, also when $T=0$. Since
+$14\sqrt{18/13}(2+\sqrt{31/13})<59$, we have proved
+\[
+ 2R-\ell\ge(c-59\alpha)S\ge 1.266\,m/\sqrt k .
+\]
+At $k=34$ this exceeds $\log k$ for $m\ge k-2$, and $2\log k$
+for $m\ge k-1$. Both comparisons persist since
+$\log k/\sqrt k$ decreases for $k\ge34$ and $1-j/k$ increases
+for $j=1,2$. This finishes the proof of Theorem~1.
+
+\section{Exact comparisons}\label{checks}
+The file \texttt{scripts/path\_bounds.py} rounds square roots down
+and up using the integer square root at scale $10^{12}$.
+Logarithms are upper bounded by first extracting powers of two,
+then using $z=(x-1)/(x+1)$ on $[1,2]$. Take the first twenty terms
+of $2\sum_{i\ge0}z^{2i+1}/(2i+1)$ and bound the remainder by
+$2z^{41}/(41(1-z^2))$. Every comparison uses rational arithmetic.
+
+For \eqref{deficit} the interval $[0,1/\sqrt{\max(18,d)}]$
+is enlarged by using a lower bound on the denominator.
+On an interval $[l,u]$ replace $A$ by its lower bound at $u$,
+and $B$ by its upper bound. Maximize the resulting quadratic at
+$2B/A$ clipped to the interval. When the whole-interval bound
+does not suffice, split into 32 equal intervals and repeat.
+The checks retain a strictly positive margin in every comparison.
+The proof uses no floating-point decisions.
+
+\section*{Data and Code Availability}
+The exact checker, receipts and Lean scalar lemmas are archived at\\
+\url{https://github.com/aaddbda/cazenave-spectral-disproofs-lean}\\
+(Zenodo Concept DOI:
+\href{https://doi.org/10.5281/zenodo.25622464}{\texttt{10.5281/zenodo.25622464}}).
+AI assistants helped with the arguments, drafting and verification code.
+\begin{thebibliography}{2}\small\raggedright
+\bibitem{caz} T. Cazenave, \emph{Lemmas and Conjectures in Spectral Graph Theory},
+\href{https://arxiv.org/abs/2611.03879v2}{arXiv:2611.03879v2}, Table 1 (2026).
+\bibitem{ess} P. Erd\H{o}s, M. Saks and V. T. S\'os,
+\href{https://www.renyi.hu/~p_erdos/1986-08.pdf}{Maximum induced trees in graphs},
+J. Combin. Theory Ser. B 41 (1986), Section 2.
+\end{thebibliography}
+\end{document}

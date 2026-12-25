@@ -1,0 +1,2 @@
+PASS rational bounds in rows 1, 2, 3, 4, 10, 20
+PASS petal partitions with 2..40 base vertices: 215267 including exact equal pairs: 20

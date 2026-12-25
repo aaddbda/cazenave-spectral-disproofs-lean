@@ -432,10 +432,10 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [2]
-(cazenave_batch_disproofs.aux)
+ [2] [3] [4] [5] [6]
+[7] (cazenave_batch_disproofs.aux)
 Package rerunfilecheck Info: File `cazenave_batch_disproofs.out' has not change
 d.
-(rerunfilecheck)             Checksum: 231B2028F4BA93C3637C6D4CD0CA26C8;691.
+(rerunfilecheck)             Checksum: 49609CE1CA3B934EF4944C98E37F14EE;2418.
  )
-Output written on cazenave_batch_disproofs.xdv (2 pages, 13144 bytes).
+Output written on cazenave_batch_disproofs.xdv (7 pages, 42380 bytes).

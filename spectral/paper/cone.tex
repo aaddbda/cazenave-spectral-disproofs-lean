@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,placeins}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{144760}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\author{Wangchaohong Ke\\[3pt]
+\small East China University of Science and Technology, Shanghai, China\\
+\small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
+\enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
+\date{Preprint --- December 25, 2026}
+\title{\color{ink}\bfseries A Sharp Randi\'c Bound for Cones\\
+\large Rows 2 and 3 of Cazenave's spectral graph table}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a finite simple graph with a universal vertex and at
+least two vertices has Randi\'c index at least its second adjacency
+eigenvalue plus the square root of two. Two equal cliques joined to
+a common apex attain equality. We use a secant bound for the resolvent
+of the base, a projection of the square-root degree vector and the
+negative square-energy theorem of Liu, Tang and Zhang. We give a rational
+box verification of the last scalar inequalities. For bases of order
+at most nine we use an integer inertia check. Together with a known
+bound at radius at least two, this proves two inequalities in
+Cazenave's table.
+\end{abstract}
+
+\section{The result}
+Write $R=\sum_{ij\in E}1/\sqrt{d_i d_j}$, with each edge counted
+once, and let $t$ be the second largest adjacency eigenvalue, with
+multiplicities. All graphs here are finite and simple.
+\begin{theorem}\label{main}
+If $G$ is a cone over a graph $H$ on $N\ge1$ vertices, then
+$R\ge t+\sqrt2$. Consequently every connected graph on at least two
+vertices with radius $r$ satisfies both
+\[
+       t\le R-\sqrt{2/r},\qquad t\le R-\sqrt2/r.
+\]
+\end{theorem}
+The consequence follows from \cite[Theorem 31]{caz} for $r\ge2$,
+since $R>t+1$. For $r=1$ there is a universal vertex, called
+the apex below. Two disjoint cliques of equal size $k$ as base
+give $R=k-1+\sqrt2$ and $t=k-1$ by interlacing and the difference
+of their indicators. The proof permits irregular and disconnected bases.
+
+\section{Size restrictions}
+For $N=1$ check $K_2$ directly. For $N\ge2$ let $\rho$ be the
+largest eigenvalue and $m_G$ the edge count of $G$.
+Cauchy--Schwarz on the edge weights and their reciprocals gives
+$\rho R\ge m_G$, since the Rayleigh bound at $(\sqrt{d_i})$ gives
+$2\sum_{ij\in E}\sqrt{d_i d_j}\le2m_G\rho$.
+
+\newpage
+Liu, Tang and Zhang \cite{ltz} give negative square-energy at least
+$N$ in $G$. Thus
+\[
+  R^2\ge 2R\rho-\rho^2\ge2m_G-\rho^2\ge N+\max(0,t)^2 .
+\]
+We need only consider $t>0$ and $N<2\sqrt2\,t+2$.
+Put $U=t+1$. We claim that $N\ge2U$.
+
+Choose a $t$-eigenvector with apex coordinate $c\ge0$. It changes
+sign by orthogonality to the positive Perron vector. Let $\sigma$
+and $\tau$ be the positive and absolute negative masses on the
+base, with $P_+$ and $P_-$ vertices respectively. Then
+$\sigma-\tau=tc$, so both masses are positive. Use the eigenvector
+equations for $A_G+I$. A positive base entry times $U$ is at most
+$\sigma+c$, and an absolute negative entry times $U$ is at most
+$\tau-c$. Therefore
+\[
+ N\ge P_++P_-\ge U\left(\frac1{1+c/\sigma}+
+                   \frac1{1-c/\tau}\right)\ge 2U.
+\]
+Here $0\le c/\sigma\le c/\tau<1$. We treat $N\le9$ separately
+in Section~\ref{small}. Henceforth $N\ge10$, so $t>2\sqrt2$.
+
+\section{Data on the base}
+Put $B_0=A_H+I$ and write $\beta,\gamma$ for its top two eigenvalues.
+Interlacing gives $\beta\ge U\ge\gamma$. Also $\gamma\ge1$ by
+an independent pair, since a complete base gives $t=-1$.
+Set
+\[
+ d=\beta-U,\qquad j=U-\gamma,\qquad
+ q=\sum_{i\in H}d_i=N+2|E(H)|=\operatorname{tr}(B_0^2).
+\]
+Here $d_i$ is the degree in the cone, so $(d_i)_{i\in H}=B_0{\bf1}$.
+Let $b$ be the number of isolates in $H$ and $Q=q+b$. We will use
+\begin{equation}\label{energy}
+ Q\ge(\beta-1)^2+(\gamma-1)^2+2N-2 .
+\end{equation}
+Take the one or two components supplying the strictly positive
+eigenvalues among $\beta-1,\gamma-1$. On each selected component
+of order $v$, the negative square-energy is at least $v-1$
+by \cite{ltz}. On any other nonsingleton component twice the edge
+count is at least $v$. Adding gives \eqref{energy}.
+
+\newpage
+\section{Projection and the apex}
+Let $u$ be a nonnegative unit Perron vector of $B_0$, and put
+$h=({\bf1}^Tu)^2\ge\beta$, using $B_0\le{\bf1}{\bf1}^T$ entrywise.
+Write
+\[
+ L=\frac{\sqrt{Q-\beta^2-\gamma^2}}{U},\qquad M=\min(\beta,UL).
+\]
+All base eigenvalues other than the top one lie in $[-M,\gamma]$.
+Indeed the negative ones are bounded in modulus by both the Perron
+root and the residual Frobenius norm.
+
+\begin{lemma}\label{res}
+We have
+\begin{align}
+ j(td+h)&\le d(N-h),\label{rough}\\
+ j(td+h)(U+M)&\le d\big((j+M)(N-h)+q-\beta h\big).\label{sharp}
+\end{align}
+\end{lemma}
+\begin{proof}
+If $d=0$ and $j>0$, the equation at the Perron direction of the
+base forces the apex entry to be zero. The base part is then a
+multiple of $u$, contrary to zero sum at the apex. For $j=0$
+both bounds hold since $q-\beta h\ge-M(N-h)$ by expansion of
+$\mathbf{1}$ in an orthonormal eigenbasis.
+
+Otherwise $U$ lies strictly between $\beta$ and $\gamma$.
+Eliminate the base in $A_G+I$ at $U$. With $\lambda_i$ the ordered
+eigenvalues of $B_0$ and $w_i$ the squared projection of $\mathbf{1}$
+onto the corresponding unit eigenvector, this gives
+\[
+ t+\frac hd=\sum_{i>1}\frac{w_i}{U-\lambda_i},\qquad
+ \sum_{i>1}w_i=N-h,\qquad \sum_{i>1}\lambda_iw_i=q-\beta h.
+\]
+The first bound follows from $U-\lambda_i\ge j$. For the second
+multiply through by $j(U+M)$ and use
+\[
+ \frac{j(U+M)}{U-x}\le j+M+x\qquad(-M\le x\le\gamma),
+\]
+which follows from $(x+M)(\gamma-x)\ge0$.
+\end{proof}
+
+\newpage
+Rearranging \eqref{sharp} to bound $(d+j)h$ now gives
+\begin{align}
+(d+j)(q-\beta h)
+ &\ge jq+\frac{d\beta j((U+M)t-N)}{\beta+M}
+             +\frac{dM(q-\beta N)}{\beta+M}\notag\\
+ &\ge jQ+dj(Ut-N)-dUL(N-2U+2j)-(j+d/2)b.\label{project}
+\end{align}
+Indeed $\beta(U+M)/(\beta+M)\ge U$, $\beta/(\beta+M)\le1$,
+$M/(\beta+M)\le1/2$ and $\beta N-Q\le\beta(N-2U+2j)$.
+The last inequality follows by expanding
+$Q=\beta^2+(U-j)^2+U^2L^2$. In the last fraction first use
+$q=Q-b$, then $M\le UL$.
+
+\section{Weights on the base and spokes}
+Write $T$ for the contribution to $R$ from edges of $H$, and $S$
+for the contribution from the apex. Put $f_i=\sqrt{d_i}$ except
+that $f_i=0$ at isolated vertices of $H$. The tangent inequality
+$1/x\ge 2/\beta-x/\beta^2$ and Rayleigh's inequality on $u^\perp$
+give
+\begin{align*}
+ 2\beta^2 T &\ge 2\beta(q-N)-f^TA_Hf\\
+ &\ge 2\beta(q-N)-(\gamma-1)(q-b)-(\beta-\gamma)\beta h\\
+ &=(\beta+1)q-2\beta N+(\gamma-1)b+(d+j)(q-\beta h).
+\end{align*}
+In fact $(u^Tf)^2\le(\sum u_i)(\sum u_i d_i)=\beta h$ by
+Cauchy--Schwarz. This use of the second eigenvalue retains
+information that would be lost by bounding the whole form at $\beta-1$.
+
+Set $p=2\sqrt2\,\beta^2/N^2$. For $2S$ take the tangent to
+$2/\sqrt{Nx}$ at $x=N/2$ and use the true value for $x=1$.
+This gives
+\[
+ 2\beta^2(S-\sqrt2)\ge p(N^2/2-q)+0.74\,b\beta^2/\sqrt N .
+\]
+Indeed the extra credit per isolate before scaling, multiplied
+by $\sqrt N$, is $2-3\sqrt{2/N}+2\sqrt2/N^{3/2}$, increasing
+for $N\ge10$ and greater than $0.74$ at ten.
+
+\newpage
+\section{Eliminating the scalar parameters}
+Normalize by
+\[
+ a=1/U,\quad X=d/U,\quad Y=N/U-2,\quad Z=j/U,\quad B=1+X.
+\]
+In particular $p=2\sqrt2 B^2/(2+Y)^2$. The preceding bounds give
+\begin{gather}
+ 0<a\le0.262,\quad 10a\le2+Y,\quad 0\le Y\le0.829(1-a),
+ \quad 0\le X\le1+Y,\notag\\
+ 0\le Z\le X(1+Y-X)/B,\qquad
+ e=L^2+2a(X-Y-Z)\ge0.\label{domain}
+\end{gather}
+For the $Z$ bound insert $h\ge\beta$ into \eqref{rough} and use
+$td+\beta=U(1+d)\ge U(1+X)$. More precisely, after division
+by $U$, $j\le d(N-\beta)/(td+\beta)$ implies
+$Z\le X(1+Y-X)/(1+d)$. The bound on $e$ is \eqref{energy}
+after rearrangement and division by $U^2$.
+
+Put $K=B+a(1-p)$, $D=a+p(1-a)$ and $C=2a+1/a-3-Y$.
+Adding the weight estimates and using \eqref{project} gives
+\[
+ 2\beta^2(R-t-\sqrt2)\ \ge\ U^3 F +
+ b\left(\frac{0.74\beta^2}{\sqrt N}+p-2-\frac{3d}{2}-2j\right),
+\]
+where direct expansion yields
+\begin{align*}
+ F={}&KX^2+(B-p)e+DL^2+apY^2/2-XLY\\
+    &+(K-2)Z^2+XZC+Z^3+Z(X-L)^2 .
+\end{align*}
+The identity is checked in \texttt{cone\_expansion} and independently
+by \texttt{scripts/identities.py}. We give the complete finite
+comparison below. It includes the boundary $X=0$ without division by $X$.
+
+\newpage
+\subsection*{A rational box certificate}
+Cover the first three variables $(a,X,Y)$ by the box
+$[0,0.262]\times[0,1.83]\times[0,0.83]$. In a subbox write
+$-$ and $+$ subscripts for lower and upper endpoints. Discard
+the box if $Y_->0.829(1-a_-)$, $X_->1+Y_+$ or $10a_->2+Y_+$.
+Use the monotone bounds on $p$ from $X,Y$ and
+$1.414213<\sqrt2<1.414214$. Compute
+\begin{align*}
+ k&= B_-+\min_{i\in\{-,+\}} a_i(1-p_+),&
+ m&=\min\left(k,p_-+\min_{i\in\{-,+\}}a_i(1-p_-)\right),\\
+ v&=(1+Y_+-X_-)/B_-,&
+ c_0&=2a_++1/a_+-3-Y_+ .
+\end{align*}
+Thus $K\ge k$, $D,K\ge m$, $Z\le vX$ and $C\ge c_0$.
+Take $H=0$ if $p_+\le B_-$ and otherwise
+$H=2a_+(p_+-B_-)/X_-$, splitting again if $X_-=0$.
+For $p\le B$ use $e\ge0$. For $p>B$ use $e\le L^2+2aX$
+and $B-p+D=K$. In both cases
+\[
+ (B-p)e+DL^2\ge m L^2-H X^2 .
+\]
+If $m>0$, then $mL^2-XLY\ge-X^2Y_+^2/(4m)$.
+Also $(K-2)Z^2+XZC\ge X^2\min(0,v(c_0-(2-k)_+v))$,
+where the positive part means $\max(0,2-k)$. Hence the following
+two positive tests prove $F\ge0$ and nonnegativity of the isolate
+coefficient (the latter multiplied by $a$):
+\begin{align*}
+ k-H-\frac{Y_+^2}{4m}+\min(0,v(c_0-(2-k)_+v))
+       +\frac{a_-p_-Y_-^2}{2X_+^2}&>0,\\
+ \frac{0.74 B_-^2}{\sqrt{a_+(2+Y_+)}}+a_-p_- -2(a_++X_+v)-1.5X_+&>0 .
+\end{align*}
+The program \texttt{scripts/cone\_bounds.py} bisects a failing box
+along the largest weighted width, with weights $7,1,2$ in that order
+and ties going to the first. It uses an upper bound on the last
+square root from integer square root at scale $10^9$. There are
+689 accepted boxes and maximum depth 17. All arithmetic deciding
+acceptance is rational. This proves the theorem for $N\ge10$.
+
+\newpage
+\section{Small bases}\label{small}
+For $1\le N\le9$ the program \texttt{scripts/small\_cones.cpp}
+enumerates the upper triangle of the base adjacency matrix row by
+row. One may take the lexicographically largest upper triangle over
+all permutations of the base. For any transposition $i<j$, compare
+the rows $i,j$ in order of the common column index, omitting $i,j$.
+The first difference must favour $i$. Indeed each compared pair of
+bits occurs first in the upper triangle at the position containing
+$i$, and these earlier positions are in column-index order.
+The program checks only an initial segment with both bits known.
+This keeps a representative of every base.
+
+For each surviving labelling put $s=10^6$ and
+$w=\sum_{ij\in E(G)}\lfloor s/\sqrt{d_id_j}\rfloor-1414214$.
+Then $w/s\le R-\sqrt2$. A nonnegative $w/s\ge N/2-1$ suffices
+by the size restriction for $t>0$. If all base vertices have degree
+$N/2$ in the cone then $R=N/2-1+\sqrt2$, so the same size
+restriction suffices. Otherwise compute the inertia of $wI-sA_G$
+by symmetric elimination, with the apex last. Fraction-free updates
+use exact integer division by the preceding leading minor, starting
+with one. All leading minors are nonzero. The signs of consecutive
+minor ratios give at most one negative pivot in every case. Thus
+$t\le w/s$. The counts below include repeated isomorphic labellings.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & Surviving & Size bound & Regular case & Inertia check\\
+\midrule
+1&1&0&0&1\\
+2&2&1&1&0\\
+3&4&2&0&2\\
+4&11&5&1&5\\
+5&43&18&0&25\\
+6&276&93&2&181\\
+7&3158&899&0&2259\\
+8&66595&15070&15&51510\\
+9&2587488&474550&0&2112938\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Data and Code Availability}
+The accompanying files include source, receipts and Lean proofs of
+selected scalar steps at
+\url{https://github.com/aaddbda/cazenave-spectral-disproofs-lean}
+(Zenodo Concept DOI:
+\href{https://doi.org/10.5281/zenodo.25622464}{\texttt{10.5281/zenodo.25622464}}).
+AI assistants helped develop the arguments, verification code and draft.
+The graph proof is given here in prose.
+\begin{thebibliography}{2}\small\raggedright
+\bibitem{caz} T. Cazenave, \emph{Lemmas and Conjectures in Spectral Graph Theory},
+\href{https://arxiv.org/abs/2611.03879v2}{arXiv:2611.03879v2}, Table 1 (2026).
+\bibitem{ltz} Y. Liu, Q. Tang and S. Zhang,
+\emph{The positive and negative square-energy conjecture},
+\href{https://arxiv.org/abs/2607.18031}{arXiv:2607.18031} (2026).
+\end{thebibliography}
+\end{document}
+

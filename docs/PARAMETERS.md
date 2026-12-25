@@ -1,0 +1,20 @@
+# Parameter families and verification
+
+In all families, n counts vertices, R sums over unordered edges, ρ is the largest adjacency eigenvalue, t is the second, r the radius, D the diameter, and k the adjacency rank. Logs are natural. A reported slack is the right side minus the left. A key ending in `bound` gives a lower bound on slack. The numerical grids do not imply optimality. See the paper for proofs.
+
+## Cones
+
+The base has order N from 2 through 199. For two cliques we enumerate every unordered positive split of N, every such split with one bridge, and every ordered split allowing an edge deletion from the first clique. Split modified endpoints into singleton cells. The `many` sweep uses at least three equal cliques and a final smaller one if needed. Its arguments are (common size, N). The regular sweep takes every pair (N,d) with d<N and Nd even. It uses the spectral upper bound in the paper and includes no assumption of connectivity of the base.
+
+For a partition into uniform cells with neighbour counts Bᵢⱼ, the symmetric quotient has entries √(Bᵢⱼ Bⱼᵢ). Sum edge weights from cell sizes and row degrees with a factor 1/2 on internal incidences. Orthogonal within-clique vectors have eigenvalue −1. Differences between repeated cliques give their common degree in the base. Double-precision screening is followed by 60-digit recomputation of each class minimum and all material negative alerts. Tiny values of order 10⁻⁶⁰ at equality are rounding noise. No threshold on a numerical rank is used.
+
+## Large families
+
+The exact grid is in `scripts/families.py`. It includes 1–20, larger scales to 100000, and complementary dimensions near that limit. These are sampled parameters. All formula evaluations use 60 decimal digits. The graph in `fan10.py` is represented by four cells and extends beyond this grid. Each cell size, quotient and degree is recorded in `fan10.json`.
+
+* A path of length L attached to a vertex of final degree d contributes 1/√d for L=1, otherwise 1/√(2d)+(L−2)/2+1/√2. A broom has h other leaves and d=h+1. Deleting its high vertex bounds t by 2cos(π/(L+1)). A double star with a,b leaves has t² the smaller root of x²−(a+b+1)x+ab. For a clique with leaves at one vertex use the symmetric three-cell quotient.
+* In the dense-tail test attach the path to one endpoint of the deleted edge of a clique of size a. The core contributes (a−2)/2+√((a−2)/(a−1)), the radius is ceil((L+2)/2) and ρ≤a−1. The barbell joins two cliques by a path of L edges and uses ρ≤a. For row 10 the successful construction replaces the single attachment by two disjoint sets. For M=a² its four cell sizes are M−2a, 2a, 2, 2. The nonnegative quotient is irreducible and lifts a positive eigenvector. Independent direct edge counts check R.
+* A spider with h equal arms of length L≥2 has r=L, D=2L and ρ≤√(2h) by the row sums of A². For a cycle of length a with a tail of length L, D=L+floor(a/2), r=max(floor(a/2),ceil(D/2)) and 2≤ρ≤3. The lower bound follows by interlacing.
+* A comb is a path with one new leaf at each vertex. Its adjacency matrix has block form [A,I / I,0] and is invertible. The once-subdivided d-regular family uses the upper bound k≤n and the mean degree lower bound for ρ, valid independently of girth. This tests a formula and does not construct a graph of prescribed girth.
+* The path rank is twice floor(n/2) by the determinant recurrence. A cycle loses two dimensions just when 4 divides its order by its Fourier spectrum. Equal independent blow-ups tensor with an all-ones matrix and preserve rank. Cocktail-party graphs are blow-ups of a complete graph. Small representatives and the hypercubes are checked by rational elimination in SymPy. A chain of q squares glued at opposite corners has r=q, n=3q+1, R=2+(q−1)√2. Interlacing gives the bound used for row 20.
+* For the order-2 through order-5 check, integer square roots give rigorous lower bounds for R. No root approximation enters the sign test. Stars are handled symbolically. Each nonstar's determinant is expanded over permutations.
