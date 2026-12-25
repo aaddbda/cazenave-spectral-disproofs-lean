@@ -423,7 +423,7 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 ] [2] [3] [4]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
-16.
+20.
 
 (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -436,4 +436,4 @@ Package microtype Info: Loading generic protrusion settings for font family
 Package rerunfilecheck Info: File `cone.out' has not changed.
 (rerunfilecheck)             Checksum: DC008F009D9B7AF0B6EA715B84DD4313;1052.
  )
-Output written on cone.xdv (7 pages, 30504 bytes).
+Output written on cone.xdv (7 pages, 30700 bytes).

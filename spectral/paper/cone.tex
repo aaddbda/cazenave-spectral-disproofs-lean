@@ -15,7 +15,7 @@
 \small East China University of Science and Technology, Shanghai, China\\
 \small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
 \enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
-\date{Preprint --- December 25, 2026}
+\date{Technical Note --- December 25, 2026}
 \title{\color{ink}\bfseries A Sharp Randi\'c Bound for Cones\\
 \large Rows 2 and 3 of Cazenave's spectral graph table}
 \begin{document}
@@ -32,6 +32,10 @@ at most nine we use an integer inertia check. Together with a known
 bound at radius at least two, this proves two inequalities in
 Cazenave's table.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Randi\'c index; second largest eigenvalue; cone graph; spectral graph theory; Lean~4.
+
+\noindent\textbf{MSC 2020:} 05C50, 05C09, 15A18, 68V20.
 
 \section{The result}
 Write $R=\sum_{ij\in E}1/\sqrt{d_i d_j}$, with each edge counted
@@ -305,7 +309,8 @@ selected scalar steps at
 \href{https://doi.org/10.5281/zenodo.25622464}{\texttt{10.5281/zenodo.25622464}}).
 AI assistants helped develop the arguments, verification code and draft.
 The graph proof is given here in prose.
-\begin{thebibliography}{2}\small\raggedright
+\begin{thebibliography}{2}
+\small\setlength{\itemsep}{0pt}\raggedright
 \bibitem{caz} T. Cazenave, \emph{Lemmas and Conjectures in Spectral Graph Theory},
 \href{https://arxiv.org/abs/2611.03879v2}{arXiv:2611.03879v2}, Table 1 (2026).
 \bibitem{ltz} Y. Liu, Q. Tang and S. Zhang,
