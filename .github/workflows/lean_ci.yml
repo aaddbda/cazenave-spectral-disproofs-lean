@@ -1,0 +1,33 @@
+name: Verify proofs and data
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sha256sum -c SHA256SUMS.txt
+      - run: python3 scripts/audit.py
+      - run: python3 -m pip install mpmath==1.3.0
+      - run: python3 scripts/path36.py
+  lean-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+      - name: Check public declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build 2>&1 | tee receipts/lean_build.log
+          lake env lean verify_axioms.lean 2>&1 | tee receipts/lean_axioms.log
+          python3 scripts/audit.py

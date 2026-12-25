@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this work if you use these proofs or data."
+title: "Even Paths Refute Cazenave's Fourth-Root Bound for the Radius of a Graph"
+type: software
+authors:
+  - family-names: Ke
+    given-names: Wangchaohong
+    orcid: "https://orcid.org/0009-0005-2875-719X"
+    affiliation: "East China University of Science and Technology, Shanghai, China"
+    email: "kewangchaohong@gmail.com"
+license: Apache-2.0
+version: "1.0.0"
+date-released: 2026-12-25
+repository-code: "https://github.com/aaddbda/cazenave-spectral-disproofs-lean"

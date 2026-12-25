@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,placeins}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{144760}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\author{Wangchaohong Ke\\[3pt]
+\small East China University of Science and Technology, Shanghai, China\\
+\small \href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}
+\enspace$\cdot$\enspace ORCID \href{https://orcid.org/0009-0005-2875-719X}{0009-0005-2875-719X}}
+\date{Preprint --- December 25, 2026}
+\title{\color{ink}\bfseries Even Paths Refute Cazenave's Fourth-Root\\
+Bound for the Radius of a Graph}
+\begin{document}
+\maketitle
+\begin{abstract}
+Row 36 of Table 1 in Cazenave's spectral graph conjectures bounds the radius
+by the Randi\'c index plus a fourth root of a degree ratio. We prove that
+an even path of order at least four violates the bound exactly when its
+order is at least $36\,930$. The difference between the radius and the
+Randi\'c index is constant on these paths, whereas the correction tends to
+zero. A quadratic integer test determines the transition. A Lean 4 proof
+verifies both directions for the full family. Combined with Ilic's
+radius theorem, the calculation also identifies all counterexamples
+among connected graphs.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Randi\'c index; graph radius; even path;
+spectral graph theory; Lean~4 formal verification.
+
+\noindent\textbf{MSC 2020:} 05C09, 05C12, 05C50, 68V20.
+
+\section{The inequality and its first failure on paths}
+Let $G$ be a finite simple connected graph with $n\ge2$ vertices. Write
+$d_v$ for the degree of $v$, and let $\rad(G)=\min_v\max_w d_G(v,w)$.
+The Randi\'c index counts each edge once:
+\[
+  R(G)=\sum_{\{u,v\}\in E(G)}\frac{1}{\sqrt{d_ud_v}}.
+\]
+Row 36 of Cazenave's Table~1 \cite{caz} asks whether
+\begin{equation}\label{row}
+  \rad(G)\le \max_{v\in V(G)}
+  \left\{ R(G)+\sqrt[4]{\frac{d_v}{n-d_v}}\right\}.
+\end{equation}
+For fixed $n$, the ratio increases with the degree. Thus the correction
+is largest at a vertex of maximum degree.
+
+\begin{theorem}\label{cut}
+For every even $n\ge4$, the path $P_n$ violates \eqref{row} if and only if
+$n\ge36\,930$.
+\end{theorem}
+\begin{proof}
+The two middle vertices of $P_n$ have eccentricity $n/2$. Every vertex
+has distance at least $n/2$ from one endpoint, so $\rad(P_n)=n/2$.
+The two end edges have weight $1/\sqrt2$ each. The other $n-3$ edges
+each contribute $1/2$. Consequently
+\[
+   R(P_n)=\sqrt2+\frac{n-3}{2},\qquad
+   \rad(P_n)-R(P_n)=\frac32-\sqrt2=:c>0 .
+\]
+The maximum degree is two. With $m=n-2$, failure is equivalent to
+$(2/m)^{1/4}<c$. Since $16c^4=577-408\sqrt2$, this is equivalent to
+$577m-32>408m\sqrt2$. Both sides are positive for $m\ge2$.
+\newpage
+Squaring and subtracting gives the exact test
+\[
+ (577m-32)^2-2(408m)^2=m(m-36\,928)+1024>0 .
+\]
+At $m=36\,926$ the left side is $-72\,828$. At $m=36\,928$ it is
+$1024$. Strict decrease of $(2/m)^{1/4}$ and the parity of $m$ now
+give the claimed cutoff.
+\end{proof}
+
+\section{Scope of the classification}
+Ilic \cite[Theorem 1.1]{ilic} proves that $R(G)\ge\rad(G)$ for connected
+graphs other than even paths on at least four vertices. For each such
+graph the correction in \eqref{row} is positive. Using this external
+theorem with Theorem~\ref{cut}, the counterexamples to \eqref{row} are
+precisely the even paths of order at least $36\,930$, up to isomorphism.
+The path proof itself is independent of that theorem.
+
+\section{Exact proof and numerical checks}
+The file \texttt{CazenaveBatchDisproofs.lean} uses Mathlib's
+\texttt{pathGraph} on $\mathrm{Fin}\,n$. It sums an edge weight at the
+smaller endpoint and takes the maximum over the finite image of the
+vertex scores. The theorem \texttt{even\_path\_iff} proves the path
+classification in Lean~4.36.0. The two comparisons use rational bounds on
+square roots. The cited result on all other graphs is outside this
+formalization.
+
+The table reports the right side of \eqref{row} minus the radius.
+The first violation is smaller in magnitude than $10^{-6}$. For
+reproduction, the accompanying Python check uses the integer sign and
+also recomputes the scores with 60 decimal digits of precision.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Order & Integer test & Approximate difference\\
+\midrule
+$36\,928$ & $-72\,828$ & $+1.14547\cdot10^{-6}$\\
+$36\,930$ & $1\,024$ & $-1.61045\cdot10^{-8}$\\
+$36\,932$ & $74\,884$ & $-1.17760\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Data and Code Availability}
+This distribution contains the three adjacency lists, SHA-256 checksums,
+the Python verification script and the complete Lean project.
+The planned GitHub repository is
+\href{https://github.com/aaddbda/cazenave-spectral-disproofs-lean}
+{Cazenave Spectral Disproofs in Lean}.
+The archival DOI is pending (\texttt{10.5281/zenodo.PENDING}).
+
+\section*{Funding, Conflict of Interest, and AI Assistance Statement}
+This work received no external funding. The author declares no competing
+interests. AI coding and proof-engineering assistants were used to help draft
+search software, LaTeX formatting, and Lean~4 formalization code; every
+mathematical statement, numerical receipt, and formal theorem was
+independently checked by the Lean~4.36.0 kernel and/or 60-digit
+\texttt{mpmath} arithmetic.
+
+\FloatBarrier
+
+\begin{thebibliography}{2}
+\bibitem{caz} T. Cazenave, \emph{Lemmas and Conjectures in Spectral Graph Theory},
+Table~1, row~36, p.~4, \href{https://arxiv.org/abs/2611.03879v2}{arXiv:2611.03879v2} (2026).
+\bibitem{ilic} A. Ilic, \emph{The Randic Index and the Radius of a Graph},
+\href{https://arxiv.org/abs/2612.21083v1}{arXiv:2612.21083v1} (2026).
+\end{thebibliography}
+\end{document}
