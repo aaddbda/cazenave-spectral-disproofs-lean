@@ -33,4 +33,4 @@ The checks use Python assertions. Run without optimization flags. The JSON conta
 |36,930|1,024|−1.61045 × 10⁻⁸|
 |36,932|74,884|−1.17760 × 10⁻⁶|
 
-This folder is a local release candidate for `aaddbda/cazenave-spectral-disproofs-lean`. The DOI in the draft is a placeholder. The computational study of other rows is separate. Apache-2.0.
+Archival Zenodo Concept DOI: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25622464.svg)](https://doi.org/10.5281/zenodo.25622464) (`10.5281/zenodo.25622464`). The computational study of other rows is separate. Apache-2.0.
